@@ -1,8 +1,12 @@
+[![Build Status](https://travis-ci.org/FlickerSoul/Auto-Safe-Tree.svg?branch=master)](https://travis-ci.org/FlickerSoul/Auto-Safe-Tree) ![Environment](https://img.shields.io/badge/JAVA-11-blue.svg)
+
 # Auto-Safe-Tree
 
 好了抽一(ji)个小时出来写这个。
 
-在早先[这个文章](https://blog.flicker-soul.me/2018/code011-auto-safetree/)里面有提到过这么一个自动完成脚本。但是用起来不爽，且不能给别人用，那就想到做一个GUI提供给用户输入。最近在搞JavaFX，就顺便做了一下。原本以为只要15分钟，结果搞了一个星期。
+在早先[这个文章](https://blog.flicker-soul.me/2018/code011-auto-safetree/)里面有提到过这么一个自动完成脚本。但是用起来不爽，且不能给别人用，那就想到做一个UI提供给用户输入。最近在搞JavaFX，就顺便做了一下。原本以为只要15分钟，结果搞了一个星期。
+
+原Repo在[这里](https://git.flicker-soul.me/FlickerSoul/auto-safe-tree)。
 
 正式开始介绍软件使用：
 
@@ -12,7 +16,13 @@
 
 ![main window](https://blog.flicker-soul.me/wp-content/uploads/2019/02/empty-main-window.png)
 
-第一栏的login section用于填写学生信息：用户名和密码；分别用两个文件包装；格式：一行一个用户名或者对应密码。当前用户名列表的密码统一为一个时，将密码写在第一行即可。对于那些懒的管理员来说，123456无需修改即可直接当作初始密码，同时不需要导入密码文件。
+第一栏的login section用于填写学生信息：用户名和密码；可以分别输入文件的位置，通过读取文件获得账号密码信息；或者可以直接输入账号密码。
+
+输入的文件格式：一行一个用户名或者对应密码。当前用户名列表的密码统一为一个时，将密码写在第一行即可。对于那些懒的管理员来说，账号初始密码密码是123456，无需按照网址上说的需要修改，不许修改即可直接使用，同时不需要导入密码文件。
+
+直接输入格式：将账号密码分别输入在对应的输入框内，用空格隔开，账号密码的顺序一一对应。如果使用初始默认的123456为密码，则不需要输入密码。输入统一密码只需输入一个即可。
+
+两种格式下，当输入的密码数量少于账号数量时，则会将最后一个密码复制给没有对应密码的帐号使用；当密码数量大于账号数量时，多余密码则会被抛弃。
 
 接下来个列表大框时用于展示配置文件，配置文件由下面两个按钮导入。导入后结果：
 
